@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "hivereveal",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": { "inline": true, "entry": "splash.html" },
+      "game": { "entry": "game.html" }
+    }
+  },
+  "server": { "dir": "dist/server", "entry": "index.cjs" },
+  "menu": {
+    "items": [
+      {
+        "label": "Hive Reveal: post today's puzzle",
+        "description": "Create today's Daily Hive post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Hive Reveal: force hourly drop",
+        "description": "Open bot tiles now (for testing)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/force-drop"
+      }
+    ]
+  },
+  "triggers": { "onAppInstall": "/internal/triggers/on-app-install" },
+  "scheduler": {
+    "tasks": {
+      "hourly-drop": { "endpoint": "/internal/scheduler/hourly-drop", "cron": "0 * * * *" },
+      "daily-post": { "endpoint": "/internal/scheduler/daily-post", "cron": "5 0 * * *" }
+    }
+  },
+  "scripts": { "dev": "vite build --watch", "build": "vite build" }
+}
