@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+:root {
+  --hm-bg: #120d08;
+  --hm-panel: #1f160d;
+  --hm-line: #3a2a18;
+  --hm-ink: #fff6e6;
+  --hm-mute: #c9b493;
+  --hm-or: #ffb020;
+}
+
+html,
+body {
+  background: radial-gradient(120% 80% at 50% 0%, #2a1b0c, var(--hm-bg));
+  color: var(--hm-ink);
+  font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.hm-panel {
+  background: var(--hm-panel);
+  border: 1px solid var(--hm-line);
+}
+.hm-mute {
+  color: var(--hm-mute);
+}
+.hm-btn {
+  min-height: 44px;
+  border-radius: 22px;
+  padding: 0 18px;
+  font-weight: 700;
+  background: var(--hm-or);
+  color: #2a1606;
+}
+.hm-btn:disabled {
+  opacity: 0.5;
+}
+.hm-pill {
+  min-height: 44px;
+  border-radius: 22px;
+  padding: 0 16px;
+  font-weight: 600;
+  background: var(--hm-panel);
+  border: 1px solid var(--hm-line);
+}
+button:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+/* board cells: no browser box after a click; keyboard focus is drawn on the hex itself */
+svg *:focus,
+svg *:focus-visible {
+  outline: none;
+}
+svg {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* board */
+.hm-empty {
+  fill: #2a1d10;
+  stroke: #4a3419;
+  stroke-width: 1.5;
+}
+.hm-rock {
+  fill: #0d0906;
+  stroke: #241a10;
+  stroke-width: 1.5;
+}
+.hm-cell {
+  cursor: pointer;
+  outline: none;
+}
+.hm-cell:hover .hm-empty {
+  fill: #3a2814;
+}
+.hm-cell:focus-visible .hm-empty {
+  stroke: #7cc4ff;
+  stroke-width: 3;
+}
+
+@media (min-width: 640px) {
+  .hm-board {
+    max-width: min(340px, calc(100dvh - 300px));
+  }
+}
+
+@keyframes hm-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.hm-pop {
+  animation: hm-pop 0.32s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes hm-float {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-38px);
+  }
+}
+.hm-float {
+  animation: hm-float 1s ease-out forwards;
+  font-weight: 700;
+  font-size: 22px;
+  fill: #ffd35a;
+  stroke: #3a2208;
+  stroke-width: 4px;
+  paint-order: stroke;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-pop,
+  .hm-float {
+    animation: none;
+  }
+}
